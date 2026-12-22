@@ -1,0 +1,26 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:h="http://ensmarrakech.ma/reservations"
+           targetNamespace="http://ensmarrakech.ma/reservations" elementFormDefault="qualified">
+  <xs:group name="reservationFields"><xs:sequence>
+    <xs:element name="clientId" type="xs:long"/>
+    <xs:element name="chambreId" type="xs:long"/>
+    <xs:element name="dateDebut" type="xs:date"/>
+    <xs:element name="dateFin" type="xs:date"/>
+    <xs:element name="preferences" type="xs:string"/>
+  </xs:sequence></xs:group>
+  <xs:complexType name="Input"><xs:sequence><xs:group ref="h:reservationFields"/></xs:sequence></xs:complexType>
+  <xs:complexType name="Reservation"><xs:sequence>
+    <xs:element name="id" type="xs:long"/><xs:group ref="h:reservationFields"/>
+  </xs:sequence></xs:complexType>
+  <xs:complexType name="Id"><xs:sequence><xs:element name="id" type="xs:long"/></xs:sequence></xs:complexType>
+  <xs:element name="createRequest" type="h:Input"/>
+  <xs:element name="createResponse" type="h:Reservation"/>
+  <xs:element name="readRequest" type="h:Id"/>
+  <xs:element name="readResponse" type="h:Reservation"/>
+  <xs:element name="changeRequest" type="h:Reservation"/>
+  <xs:element name="changeResponse" type="h:Reservation"/>
+  <xs:element name="removeRequest" type="h:Id"/>
+  <xs:element name="removeResponse"><xs:complexType><xs:sequence>
+    <xs:element name="deleted" type="xs:boolean"/>
+  </xs:sequence></xs:complexType></xs:element>
+</xs:schema>

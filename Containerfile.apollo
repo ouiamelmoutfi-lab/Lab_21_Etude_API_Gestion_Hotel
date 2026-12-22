@@ -1,0 +1,9 @@
+FROM docker.io/library/node:24-alpine
+WORKDIR /opt/hotel
+COPY --chown=node:node apollo/package.json apollo/package-lock.json ./apollo/
+RUN npm --prefix apollo ci --omit=dev
+COPY --chown=node:node apollo/server.mjs ./apollo/server.mjs
+COPY --chown=node:node sql/requetes/ ./sql/requetes/
+ENV HOTEL_HOST=0.0.0.0
+USER node
+CMD ["node", "apollo/server.mjs"]

@@ -1,0 +1,8 @@
+.git
+.idea
+**/node_modules
+**/dist
+mesures/resultats
+captures
+target/*
+!target/hotel-api-1.0.0.jar

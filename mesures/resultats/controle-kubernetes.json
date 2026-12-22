@@ -1,0 +1,74 @@
+{
+  "REST": {
+    "create": {
+      "success": true,
+      "errors": []
+    },
+    "read": {
+      "success": true,
+      "errors": []
+    },
+    "change": {
+      "success": true,
+      "errors": []
+    },
+    "remove": {
+      "success": true,
+      "errors": []
+    }
+  },
+  "SOAP": {
+    "create": {
+      "success": true,
+      "errors": []
+    },
+    "read": {
+      "success": true,
+      "errors": []
+    },
+    "change": {
+      "success": true,
+      "errors": []
+    },
+    "remove": {
+      "success": true,
+      "errors": []
+    }
+  },
+  "GraphQL": {
+    "create": {
+      "success": true,
+      "errors": []
+    },
+    "read": {
+      "success": true,
+      "errors": []
+    },
+    "change": {
+      "success": true,
+      "errors": []
+    },
+    "remove": {
+      "success": true,
+      "errors": []
+    }
+  },
+  "gRPC": {
+    "create": {
+      "success": true,
+      "errors": []
+    },
+    "read": {
+      "success": true,
+      "errors": []
+    },
+    "change": {
+      "success": true,
+      "errors": []
+    },
+    "remove": {
+      "success": true,
+      "errors": []
+    }
+  }
+}

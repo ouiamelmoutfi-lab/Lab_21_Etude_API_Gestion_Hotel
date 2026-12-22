@@ -1,0 +1,223 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hotel-rest
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hotel-rest
+  template:
+    metadata:
+      labels:
+        app: hotel-rest
+    spec:
+      containers:
+        - name: api
+          image: localhost/hotel-java:1.0.0
+          imagePullPolicy: Never
+          env:
+            - name: DB_HOST
+              value: maria
+            - name: DB_PORT
+              value: "3306"
+            - name: HOTEL_PORT
+              value: "8080"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hotel-db
+                  key: DB_PASSWORD
+            - name: SPRING_PROFILES_ACTIVE
+              value: rest
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            periodSeconds: 3
+          resources:
+            requests:
+              cpu: 250m
+              memory: 384Mi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hotel-rest
+spec:
+  selector:
+    app: hotel-rest
+  ports:
+    - name: http
+      port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hotel-soap
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hotel-soap
+  template:
+    metadata:
+      labels:
+        app: hotel-soap
+    spec:
+      containers:
+        - name: api
+          image: localhost/hotel-java:1.0.0
+          imagePullPolicy: Never
+          env:
+            - name: DB_HOST
+              value: maria
+            - name: DB_PORT
+              value: "3306"
+            - name: HOTEL_PORT
+              value: "8080"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hotel-db
+                  key: DB_PASSWORD
+            - name: SPRING_PROFILES_ACTIVE
+              value: soap
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            periodSeconds: 3
+          resources:
+            requests:
+              cpu: 250m
+              memory: 384Mi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hotel-soap
+spec:
+  selector:
+    app: hotel-soap
+  ports:
+    - name: http
+      port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hotel-graphql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hotel-graphql
+  template:
+    metadata:
+      labels:
+        app: hotel-graphql
+    spec:
+      containers:
+        - name: api
+          image: localhost/hotel-apollo:1.0.0
+          imagePullPolicy: Never
+          env:
+            - name: DB_HOST
+              value: maria
+            - name: DB_PORT
+              value: "3306"
+            - name: HOTEL_PORT
+              value: "8080"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hotel-db
+                  key: DB_PASSWORD
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 3
+          resources:
+            requests:
+              cpu: 250m
+              memory: 384Mi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hotel-graphql
+spec:
+  selector:
+    app: hotel-graphql
+  ports:
+    - name: http
+      port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hotel-grpc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hotel-grpc
+  template:
+    metadata:
+      labels:
+        app: hotel-grpc
+    spec:
+      containers:
+        - name: api
+          image: localhost/hotel-java:1.0.0
+          imagePullPolicy: Never
+          env:
+            - name: DB_HOST
+              value: maria
+            - name: DB_PORT
+              value: "3306"
+            - name: HOTEL_PORT
+              value: "8080"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hotel-db
+                  key: DB_PASSWORD
+            - name: SPRING_PROFILES_ACTIVE
+              value: grpc
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            periodSeconds: 3
+          resources:
+            requests:
+              cpu: 250m
+              memory: 384Mi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hotel-grpc
+spec:
+  selector:
+    app: hotel-grpc
+  ports:
+    - name: http
+      port: 8080
+    - name: grpc
+      port: 9190

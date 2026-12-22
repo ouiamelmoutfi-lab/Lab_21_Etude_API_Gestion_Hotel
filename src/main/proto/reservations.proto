@@ -1,0 +1,30 @@
+syntax = "proto3";
+package hotel;
+option java_package = "ma.ensmarrakech.hotel.grpc";
+option java_multiple_files = true;
+
+service Reservations {
+  rpc Create (ReservationInput) returns (Reservation);
+  rpc Read (ReservationId) returns (Reservation);
+  rpc Change (ChangeReservation) returns (Reservation);
+  rpc Remove (ReservationId) returns (Deletion);
+}
+
+message ReservationInput {
+  int64 client_id = 1;
+  int64 chambre_id = 2;
+  string date_debut = 3;
+  string date_fin = 4;
+  string preferences = 5;
+}
+message Reservation {
+  int64 id = 1;
+  int64 client_id = 2;
+  int64 chambre_id = 3;
+  string date_debut = 4;
+  string date_fin = 5;
+  string preferences = 6;
+}
+message ReservationId { int64 id = 1; }
+message ChangeReservation { int64 id = 1; ReservationInput input = 2; }
+message Deletion { bool deleted = 1; }
